@@ -4,31 +4,53 @@
 
 ## Background
 
-SEA-AD provides snRNA-seq (deep molecular phenotyping) and MERFISH (spatial, ~1,100-gene panel) from the same donors, but disease *states* are best defined in the deep snRNA-seq data while spatial position lives in MERFISH. Computational mapping (cell2location, Tangram, scVI-family label transfer) can bridge the two, but mapping accuracy for fine-grained disease states in aged human brain has not been systematically benchmarked.
+Alzheimer's disease (AD) is driven, at the cellular level, not just by cell *types* but by cell *states* — transient molecular programs that a given cell type enters in response to pathology. The most famous example is the disease-associated microglia (DAM) state, discovered by single-cell RNA sequencing in AD mouse models: plaque-adjacent microglia down-regulate homeostatic genes and up-regulate phagocytic and lipid-handling genes in a TREM2-dependent program [1]. An analogous disease-associated astrocyte (DAA) state, marked by GFAP and complement-pathway genes, appears in both aging and AD brains [2]. Human snRNA-seq studies confirmed that microglial, astrocytic, neuronal, and oligodendrocyte states shift systematically with AD pathology and cognition [3, 4].
+
+Discovering these states requires deep molecular phenotyping: thousands of genes per nucleus, which only dissociated snRNA-seq provides. But states discovered in a homogenate have no address — we cannot see whether DAM-like microglia actually sit next to plaques, or whether DAA-like astrocytes preferentially neighbor the vulnerable Sst+ interneurons lost early in disease [5]. Spatial transcriptomics gives coordinates, but imaging-based platforms such as MERFISH [6] measure only a targeted gene panel (~1,100 genes in SEA-AD), far too shallow to re-discover fine disease states directly. The natural solution is *mapping*: use the deep snRNA-seq atlas to define states, then transfer those labels or abundances onto the spatial cells.
+
+The Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) is uniquely suited to this: it contains both snRNA-seq and MERFISH from the *same donors* in middle temporal gyrus (MTG), plus quantitative neuropathology and a continuous pseudo-progression score [5]. This matched design means mapping methods can be validated on real held-out cells rather than only in simulation. Several computational frameworks exist for this task: cell2location, a Bayesian model that estimates cell-type/state abundance at spatial locations from a scRNA-seq reference [7]; Tangram, a deep-learning aligner that places dissociated cells onto spatial coordinates [8]; and the scVI/scANVI family of deep generative models, which learn joint representations for label transfer and integration [9].
+
+## Prior work and gap
+
+Mapping methods are routinely benchmarked on healthy tissue atlases and on simulations [7, 8], but there has been no systematic benchmark of state-level mapping in *aged, diseased human cortex*, where expression is noisy, pathology-driven states are subtle and continuous, and donor effects are large. Nor has mapped-state accuracy been evaluated against independent spatial structure. Paper 1 of this series defined remodeling spatial niches in SEA-AD MTG; it did not resolve *which molecular disease states* populate those niches. That is the gap this paper fills.
 
 ## Research questions
 
-1. Which mapping method most accurately recovers cell type and disease state in held-out matched SEA-AD cells?
-2. Can snRNA-seq-defined disease states be placed in MERFISH space with quantified uncertainty?
-3. Do mapped disease states respect the niche boundaries found in Paper 1?
+1. Which mapping method (cell2location, Tangram, scANVI/scVI label transfer) most accurately recovers cell type and disease state in held-out matched SEA-AD cells?
+2. Can snRNA-seq-defined disease states (DAM-like microglia, DAA-like astrocytes, vulnerable neuronal states) be placed in MERFISH space with quantified uncertainty?
+3. Do mapped disease states respect the niche boundaries found in Paper 1 — e.g., are inflammatory glial states concentrated in early-remodeling niches?
 
 ## Data
 
 | Resource | Scale | Access |
 |---|---|---|
-| SEA-AD snRNA-seq (MTG) | ~84 donors | Open (CELLxGENE / AWS) |
-| SEA-AD MERFISH (MTG) | matched subset | Open (AWS) |
-| Paper 1 frozen dataset | internal | This series |
+| SEA-AD snRNA-seq (MTG) | ~1.2M nuclei, ~84 donors | Open (CELLxGENE / AWS) [5] |
+| SEA-AD MERFISH (MTG, ~1,100-gene panel) | ~500K cells, matched subset | Open (AWS) [5] |
+| Paper 1 frozen dataset, niche maps, pseudo-progression | internal | This series |
 
 ## Methods
 
-Benchmark of cell2location, Tangram, and scANVI/scVI label transfer with held-out matched cells; uncertainty-aware spatial state assignment; agreement analysis with Paper 1 niches.
+We define disease-associated states in the snRNA-seq data (subclustering within major classes; DEG-based state signatures). We then benchmark cell2location [7], Tangram [8], and scVI/scANVI label transfer [9] using a held-out design that exploits the matched modality structure: MERFISH cells whose snRNA-seq equivalents are known are masked and re-mapped, and accuracy is scored per state granularity. For the winning approach, we propagate mapping uncertainty (posterior credible intervals) into per-cell state assignments. Mapped states are then compared against Paper 1 niche maps via spatial enrichment and neighborhood analysis with Squidpy [10], and state trajectories along pseudo-progression are fit with the donor-level modeling framework frozen in Paper 1.
 
 ## Expected contributions
 
-- A benchmark of state-mapping methods on SEA-AD.
-- Spatially resolved disease-state maps reused by Papers 3–4.
+- The first systematic benchmark of snRNA→MERFISH state mapping in aged human AD cortex, with practical guidance on method choice.
+- Spatially resolved, uncertainty-quantified maps of AD disease states in MTG.
+- A validated state layer that Papers 3 (signaling) and 4 (cross-region) consume directly.
 
 ## Scope and boundary
 
-This repository contains planning, software, and synthetic tests. Empirical outputs are produced under the project's data-use compliance rules and released only upon owner decision. Mapping results are computational predictions, not direct measurements.
+This repository contains planning, software, and synthetic tests. Empirical outputs are produced under the project's data-use compliance rules and released only upon owner decision. Mapped states are computational predictions from a gene-panel-limited assay, not direct measurements; all downstream uses propagate mapping uncertainty.
+
+## References
+
+1. Keren-Shaul H, Spinrad A, Weiner A, et al. A unique microglia type associated with restricting development of Alzheimer's disease. *Cell* 169, 1276–1290.e17 (2017). doi:10.1016/j.cell.2017.05.018.
+2. Habib N, McCabe C, Medina S, et al. Disease-associated astrocytes in Alzheimer's disease and aging. *Nature Neuroscience* 23, 701–706 (2020). doi:10.1038/s41593-020-0624-8.
+3. Mathys H, Davila-Velderrain J, Peng Z, et al. Single-cell transcriptomic analysis of Alzheimer's disease. *Nature* 570, 332–337 (2019). doi:10.1038/s41586-019-1195-2. PMID: 31042697.
+4. Mathys H, Boix CA, Akay LA, et al. Single-cell multiregion dissection of Alzheimer's disease. *Nature* 632, 858–868 (2024). doi:10.1038/s41586-024-07606-7. PMID: 39048816.
+5. Gabitto MI, Travaglini KJ, Rachleff VM, et al. Integrated multimodal cell atlas of Alzheimer's disease. *Nature Neuroscience* 27, 2366–2383 (2024). doi:10.1038/s41593-024-01774-5.
+6. Chen KH, Boettiger AN, Moffitt JR, Wang S, Zhuang X. Spatially resolved, highly multiplexed RNA profiling in single cells. *Science* 348, aaa6090 (2015). doi:10.1126/science.aaa6090.
+7. Kleshchevnikov V, Shmatko A, Dann E, et al. Cell2location maps fine-grained cell types in spatial transcriptomics. *Nature Biotechnology* 40, 661–671 (2022). doi:10.1038/s41587-021-01139-4.
+8. Biancalani T, Scalia G, Buffoni L, et al. Deep learning and alignment of spatially resolved single-cell transcriptomes with Tangram. *Nature Methods* 18, 1352–1362 (2021). doi:10.1038/s41592-021-01264-7.
+9. Lopez R, Regier J, Cole MB, Jordan MI, Yosef N. Deep generative modeling for single-cell transcriptomics. *Nature Methods* 15, 1053–1058 (2018). doi:10.1038/s41592-018-0229-2. PMID: 30504886.
+10. Palla G, Spitzer H, Klein M, et al. Squidpy: a scalable framework for spatial omics analysis. *Nature Methods* 19, 171–178 (2022). doi:10.1038/s41592-021-01358-2.
