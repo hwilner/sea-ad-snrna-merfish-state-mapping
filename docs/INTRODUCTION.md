@@ -2,6 +2,10 @@
 
 **Series note:** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`): the frozen analytical dataset, donor-level QC decisions, and pseudo-progression modeling from Paper 1 are inputs to this work, and its mapped states are validated against Paper 1's niche maps. Papers 3 and 4 build on this paper's outputs.
 
+![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/concept_figure.svg)
+
+*Figure 1: The repository's pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, with uncertainty kept for every cell. (Editable Mermaid source: [docs/figures/concept_figure.md](figures/concept_figure.md).)*
+
 ## Background
 
 Alzheimer's disease (AD) is driven, at the cellular level, not just by cell *types* but by cell *states* — transient molecular programs that a given cell type enters in response to pathology. The most famous example is the disease-associated microglia (DAM) state, discovered by single-cell RNA sequencing in AD mouse models: plaque-adjacent microglia down-regulate homeostatic genes and up-regulate phagocytic and lipid-handling genes in a TREM2-dependent program [1]. An analogous disease-associated astrocyte (DAA) state, marked by GFAP and complement-pathway genes, appears in both aging and AD brains [2]. Human snRNA-seq studies confirmed that microglial, astrocytic, neuronal, and oligodendrocyte states shift systematically with AD pathology and cognition [3, 4].
