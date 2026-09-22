@@ -1,5 +1,9 @@
 # Extended Introduction — Paper 2: Putting Disease Cell States on the Map
 
+![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/concept_figure.svg)
+
+*Figure: the pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, keeping an uncertainty estimate for every cell.*
+
 > **Series note.** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`), which produced real results from the SEA-AD atlas: about 1.89 million MERFISH cells from 27 donors across 69 brain sections, about 8 spatial niches per section, and a top enriched neighborhood pair (L4 IT – L5 IT excitatory neurons, z = 31.2). Paper 1 told us *where* tissue organization breaks down as Alzheimer's progresses. This paper asks *which molecular disease states* live in those places. Papers 3 (`sea-ad-glial-neuronal-rewiring`) and 4 (`sea-ad-cross-region-extension`) build on our outputs.
 
 **Who this is for:** readers with zero biology or academic background. We explain everything from scratch.
@@ -61,35 +65,46 @@ flowchart TB
 
 ## 5. How mapping actually works (the gentle version)
 
-Three established methods are candidates, all benchmarked in this project:
+Forget the methods for a moment and do the core task by hand on a toy example. Pretend a cell's whole recipe is just 4 genes, and the blender atlas has taught us two microglia recipes — "calm" and "DAM" (firefighter). A MERFISH cell on the map (cell X) has been measured on the same 4 genes:
 
-- **cell2location** [7]: a Bayesian model. Given reference recipes for each state, it estimates how many cells of each state sit at each location, with honest error bars. Analogy: given recipes for cuisines, estimate how many Italian vs. Thai kitchens operate in each city block, knowing that blocks can be mixed.
-- **Tangram** [8]: a deep-learning aligner that literally *places* blender cells onto map coordinates, optimizing a match between what a cell's partial recipe says and what the map measured there. Analogy: a jigsaw solver that snaps each address-less photo into the spot of the panorama where the colors line up.
-- **scVI / scANVI label transfer** [9]: deep generative models that learn a shared "language" (a compressed numerical representation) for both datasets, so a MERFISH cell can borrow the state label of the snRNA-seq cells that speak most similarly.
+| gene | calm recipe | DAM recipe | cell X (on the map) |
+|---|---|---|---|
+| ApoE (fat handling) | 1 | 8 | 7 |
+| C1qa (immune eating) | 1 | 6 | 5 |
+| P2ry12 (calm marker) | 7 | 1 | 1 |
+| Tmem119 (calm marker) | 6 | 1 | 2 |
 
-The key formula behind methods like cell2location is a mapping score of the form:
+Which state is cell X in? Compare the columns: cell X is high exactly where DAM is high and low exactly where DAM is low. It matches DAM, and it isn't close. **Mapping is exactly this comparison, done for every cell on the map against every state recipe** — with two real-world complications: (1) MERFISH measures ~1,100 of the thousands of genes, not all of them, so the comparison runs on a partial recipe; and (2) measurements are noisy, so the answer comes with a confidence ("how sure are we?"), not just a label.
 
-> **abundance(state s, location l) ≈ Σ genes g of [ reference expression of s at gene g ] × [ observed counts at l for g ], with statistical noise modeled explicitly.**
+Now the three candidate methods are just three ways to automate that comparison at scale:
 
-*Plain sentence:* a state is called abundant at a spot when the genes the map measured there look like that state's signature recipe, weighted so that confident matches count more than noise.
+- **cell2location** [7]: instead of assigning one label per spot, it *counts* — it estimates how many cells of each state sit at each location, allowing mixtures ("this spot looks like about 2 DAM microglia and 1 astrocyte"), and it reports an honest error bar with every count. Analogy: given recipes for cuisines, estimate how many Italian vs. Thai kitchens operate in each city block, knowing that blocks can be mixed and that your ingredient list is incomplete.
+- **Tangram** [8]: it literally *places* blender cells onto map coordinates. Give every placement a score — "how well does this cell's partial recipe match what the map measured at this spot?" — then shuffle cells around until the total score is as high as possible. Analogy: a jigsaw solver that snaps each address-less photo into the spot of the panorama where the colors line up.
+- **scVI / scANVI label transfer** [9]: a learning algorithm compresses every recipe — blender cells and map cells alike — into a short summary of a few numbers (like describing a recipe by "how spicy / how sweet / how salty"), chosen so that similar recipes get similar summaries. Then a map cell borrows the state label of the blender cells whose summaries are closest.
 
-For Tangram, the core idea is a similarity matrix:
+Only after seeing the toy comparison does the shorthand make sense. cell2location's core equation says:
 
-> **S(cell i, voxel v) = cosine similarity between cell i's gene profile and voxel v's measured genes; training rearranges cells to maximize total similarity.**
+> **abundance(state s, location l) ≈ sum over genes g of [ how strongly gene g marks state s ] × [ how much of gene g the map saw at l ], with measurement noise modeled explicitly.**
 
-*Plain sentence:* Tangram keeps shuffling blender cells across the map until each cell sits where its partial recipe best matches what the map saw.
+*Plain sentence:* a state is called abundant at a spot when the genes the map measured there look like that state's signature recipe — exactly the column-matching you did in the toy table, plus bookkeeping for noise. ("Bayesian model," the technical label for cell2location, simply means "the method keeps track of how unsure it is, and reports that uncertainty alongside the answer.")
+
+Tangram's core shorthand is a match-score table:
+
+> **S(cell i, spot v) = pattern-agreement between cell i's recipe and spot v's measured genes; training rearranges cells to maximize the total score.**
+
+*Plain sentence:* build the giant table of "how well does each cell match each spot" (the technical name for one common agreement score is *cosine similarity*: multiply the two recipe entries gene by gene, add it all up, and rescale so that only the pattern, not the overall loudness, matters), then keep shuffling cells until each one sits where its partial recipe best matches what the map saw.
 
 Free resources to build the underlying intuition:
 
 - StatQuest: ["A gentle introduction to machine learning" playlist](https://www.youtube.com/c/joshstarmer) — especially the Bayesian and neural-network videos for cell2location and Tangram.
 - 3Blue1Brown: [Neural networks series](https://www.3blue1brown.com/topics/neural-networks) — the visual foundation for how Tangram and scVI learn.
-- 3Blue1Brown: [Essence of linear algebra](https://www.3blue1brown.com/topics/linear-algebra) — what cosine similarity and embeddings really are.
+- 3Blue1Brown: [Essence of linear algebra](https://www.3blue1brown.com/topics/linear-algebra) — what "pattern agreement" scores and compressed summaries really are.
 - Khan Academy: [Statistics and probability](https://www.khanacademy.org/math/statistics-probability) — uncertainty, distributions, hypothesis testing.
 - Seeing Theory: [seeing-theory.brown.edu](https://seeing-theory.brown.edu/) — interactive visualizations of probability and Bayesian inference.
 
 ## 6. How we will know the mapping is right
 
-Because SEA-AD donors have both assays, we can run a fair exam: hide the true deep recipes of some cells, map them using only the 1,100-gene view, and grade the predictions. Accuracy is scored at increasing difficulty — broad family ("microglia") is easy, fine state ("DAM stage 2") is hard. Whichever method wins is then used for the real analysis, and — critically — we keep each method's **uncertainty** (how sure it is about each cell) and carry it into every downstream claim. A mapped state is a well-quantified prediction, not a direct measurement, and this repo treats it that way [7, 8, 9].
+Because SEA-AD donors have both assays, we can run a fair exam: hide the true deep recipes of some cells, map them using only the 1,100-gene view, and grade the predictions. Accuracy is scored at increasing difficulty — broad family ("microglia") is easy, fine state ("DAM stage 2") is hard. Whichever method wins is then used for the real analysis, and — critically — we keep each method's **uncertainty** (how sure it is about each cell, like the "not close / very close" judgment in the toy table) and carry it into every downstream claim. A mapped state is a well-quantified prediction, not a direct measurement, and this repo treats it that way [7, 8, 9].
 
 Finally, mapped states are compared with Paper 1's niche maps using spatial statistics from Squidpy [10]: do inflammatory glial states concentrate in the niches that remodel early? That comparison is the scientific payoff — it connects the *what* (molecular states) to the *where* (tissue organization) along the whole progression of the disease.
 
