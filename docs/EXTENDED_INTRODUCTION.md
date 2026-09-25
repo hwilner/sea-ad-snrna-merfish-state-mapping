@@ -1,12 +1,16 @@
 # Extended Introduction — Paper 2: Putting Disease Cell States on the Map
 
-![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/concept_figure.svg)
+![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/01-concept-schematic.png)
 
 *Figure: the pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, keeping an uncertainty estimate for every cell.*
 
 > **Series note.** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`), which produced real results from the SEA-AD atlas: about 1.89 million MERFISH cells from 27 donors across 69 brain sections, about 8 spatial niches per section, and a top enriched neighborhood pair (L4 IT – L5 IT excitatory neurons, z = 31.2). Paper 1 told us *where* tissue organization breaks down as Alzheimer's progresses. This paper asks *which molecular disease states* live in those places. Papers 3 (`sea-ad-glial-neuronal-rewiring`) and 4 (`sea-ad-cross-region-extension`) build on our outputs.
 
 **Who this is for:** readers with zero biology or academic background. We explain everything from scratch.
+
+![Data collection and measurement workflow: adjacent sections from the same donor tissue are measured by single-nucleus RNA sequencing and by MERFISH spatial imaging](figures/02-data-collection.png)
+
+*Data workflow: Adjacent sections from the same donor tissue are measured by single-nucleus RNA sequencing and by MERFISH spatial imaging.*
 
 ## 1. The one-sentence version
 

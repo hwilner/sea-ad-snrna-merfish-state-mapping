@@ -2,7 +2,7 @@
 
 **Series note:** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`): the frozen analytical dataset, donor-level QC decisions, and pseudo-progression modeling from Paper 1 are inputs to this work, and its mapped states are validated against Paper 1's niche maps. Papers 3 and 4 build on this paper's outputs.
 
-![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/concept_figure.svg)
+![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/01-concept-schematic.png)
 
 *Figure 1: The repository's pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, with uncertainty kept for every cell. (Editable Mermaid source: [docs/figures/concept_figure.md](figures/concept_figure.md).)*
 

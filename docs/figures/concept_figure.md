@@ -1,6 +1,6 @@
 # Concept Figure — snRNA-seq to MERFISH State Mapping (Paper 2)
 
-> **Note.** The primary concept figure for this repository is [`concept_figure.svg`](concept_figure.svg) in this folder — a flat, pastel, NeurIPS-style architecture diagram that renders directly on GitHub. A raster PNG version (1536x1024, opaque white background, same design) was also generated with an image-generation model, but the repository tooling available for this commit accepts text content only, so the binary PNG could not be uploaded. This file additionally records the diagram as Mermaid source so it can be edited and re-rendered.
+> **Note.** The rendered concept figure is [`01-concept-schematic.png`](01-concept-schematic.png) in this folder — a generated scientific illustration. This file keeps the Mermaid source of the same diagram so it remains editable and re-renderable.
 
 **Caption:** Deep but location-blind snRNA-seq defines disease cell states (DAM microglia, DAA astrocytes, vulnerable neurons); three mapping methods (cell2location, Tangram, scVI/scANVI) are benchmarked on held-out matched cells; the winner places states at MERFISH coordinates with per-cell uncertainty, and mapped states are compared against Paper 1's niche maps.
 
