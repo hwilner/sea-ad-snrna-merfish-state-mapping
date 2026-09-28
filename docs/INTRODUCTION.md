@@ -1,6 +1,4 @@
-# Introduction — Paper 2: Mapping snRNA-seq Disease States onto MERFISH Space (SEA-AD)
-
-**Series note:** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`): the frozen analytical dataset, donor-level QC decisions, and pseudo-progression modeling from Paper 1 are inputs to this work, and its mapped states are validated against Paper 1's niche maps. Papers 3 and 4 build on this paper's outputs.
+# Introduction — Mapping snRNA-seq Disease States onto MERFISH Space (SEA-AD)
 
 ![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/01-concept-schematic.png)
 
@@ -16,13 +14,13 @@ The Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) is uniquely suited to 
 
 ## Prior work and gap
 
-Mapping methods are routinely benchmarked on healthy tissue atlases and on simulated data [7, 8], but no systematic benchmark of state-level mapping exists for *aged, diseased human cortex*, where expression is noisy, pathology-driven states are subtle and continuous, and donor effects are large. Nor has mapped-state accuracy been evaluated against independent spatial structure. Paper 1 of this series defined remodeling spatial niches in SEA-AD MTG, but did not resolve *which molecular disease states* populate those niches. That is the gap this paper fills.
+Mapping methods are routinely benchmarked on healthy tissue atlases and on simulated data [7, 8], but no systematic benchmark of state-level mapping exists for *aged, diseased human cortex*, where expression is noisy, pathology-driven states are subtle and continuous, and donor effects are large. Nor has mapped-state accuracy been evaluated against independent spatial structure. The companion repository `sea-ad-spatial-progression-niches` defined remodeling spatial niches in SEA-AD MTG, but did not resolve *which molecular disease states* populate those niches. That is the gap this work fills.
 
 ## Research questions
 
 1. Which mapping method (cell2location, Tangram, scANVI/scVI label transfer) most accurately recovers cell type and disease state in held-out matched SEA-AD cells?
 2. Can snRNA-seq-defined disease states (DAM-like microglia, DAA-like astrocytes, vulnerable neuronal states) be placed in MERFISH space with quantified uncertainty?
-3. Do mapped disease states respect the niche boundaries identified in Paper 1 — for example, are inflammatory glial states concentrated in early-remodeling niches?
+3. Do mapped disease states respect the niche boundaries identified in `sea-ad-spatial-progression-niches` — for example, are inflammatory glial states concentrated in early-remodeling niches?
 
 ## Data
 
@@ -30,17 +28,17 @@ Mapping methods are routinely benchmarked on healthy tissue atlases and on simul
 |---|---|---|
 | SEA-AD snRNA-seq (MTG) | ~1.2M nuclei, ~84 donors | Open (CELLxGENE / AWS) [5] |
 | SEA-AD MERFISH (MTG, ~1,100-gene panel) | ~500K cells, matched subset | Open (AWS) [5] |
-| Paper 1 frozen dataset, niche maps, pseudo-progression | internal | This series |
+| Frozen analytical dataset, niche maps, pseudo-progression (`sea-ad-spatial-progression-niches`) | internal | Companion repository |
 
 ## Methods
 
-We define disease-associated states in the snRNA-seq data (subclustering within major classes; differential-expression-based state signatures). We then benchmark cell2location [7], Tangram [8], and scVI/scANVI label transfer as implemented in scvi-tools [9, 10] using a held-out design that exploits the matched-modality structure: MERFISH cells whose snRNA-seq equivalents are known are masked and re-mapped, and accuracy is scored at each level of state granularity. For the winning approach, we propagate mapping uncertainty (posterior credible intervals) into per-cell state assignments. Mapped states are then compared against Paper 1 niche maps via spatial enrichment and neighborhood analysis with Squidpy [11], and state trajectories along pseudo-progression are fitted with the donor-level modeling framework frozen in Paper 1.
+We define disease-associated states in the snRNA-seq data (subclustering within major classes; differential-expression-based state signatures). We then benchmark cell2location [7], Tangram [8], and scVI/scANVI label transfer as implemented in scvi-tools [9, 10] using a held-out design that exploits the matched-modality structure: MERFISH cells whose snRNA-seq equivalents are known are masked and re-mapped, and accuracy is scored at each level of state granularity. For the winning approach, we propagate mapping uncertainty (posterior credible intervals) into per-cell state assignments. Mapped states are then compared against the niche maps of `sea-ad-spatial-progression-niches` via spatial enrichment and neighborhood analysis with Squidpy [11], and state trajectories along pseudo-progression are fitted with the donor-level modeling framework frozen in that companion repository.
 
 ## Expected contributions
 
 - The first systematic benchmark of snRNA→MERFISH state mapping in aged human AD cortex, with practical guidance on method choice.
 - Spatially resolved, uncertainty-quantified maps of AD disease states in MTG.
-- A validated state layer that Papers 3 (signaling) and 4 (cross-region) consume directly.
+- A validated state layer that later work on signaling and cross-region extension can consume directly.
 
 ## Scope and boundary
 

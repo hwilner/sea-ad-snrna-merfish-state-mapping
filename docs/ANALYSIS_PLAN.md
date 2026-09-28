@@ -56,18 +56,18 @@ The primary mapping method is selected by applying these rules **in order**; the
 
 1. **Eligibility.** The method must pass the synthetic tests of the unified interface (issue #1) and run deterministically with a recorded seed.
 2. **Primary criterion.** Fine-granularity (disease-state) balanced accuracy, compared across methods with a paired Wilcoxon signed-rank test on per-donor values (non-parametric, per the test-choice rules in `docs/METHODS.md`).
-3. **Default rule.** If no method is significantly better at the fine tier (Wilcoxon $`p \ge 0.05`$) or the median balanced-accuracy difference is below 2 percentage points, the methods are considered tied within noise and **cell2location is selected**, because its native credible intervals are required for uncertainty propagation into Papers 3 and 4.
+3. **Default rule.** If no method is significantly better at the fine tier (Wilcoxon $`p \ge 0.05`$) or the median balanced-accuracy difference is below 2 percentage points, the methods are considered tied within noise and **cell2location is selected**, because its native credible intervals are required for uncertainty propagation into downstream work.
 4. **Tie-breakers** (if a winner is not determined by rules 2–3): lower ECE wins; if still tied, feasibility of runtime and memory on the full atlas decides.
 5. **Uncertainty export.** Whatever wins must export per-cell uncertainty by its best available mechanism; if the winner is not cell2location, the export mechanism is documented in the benchmark report before downstream use.
 
 ## 2. Niche-agreement validation metrics (issue #9)
 
-These definitions govern the validation of mapped disease states against Paper 1 niche assignments (issue #4 umbrella). Thresholds are fixed here, before any comparison is run.
+These definitions govern the validation of mapped disease states against the companion niche assignments of `sea-ad-spatial-progression-niches` (issue #4 umbrella). Thresholds are fixed here, before any comparison is run.
 
 ### 2.1 Inputs and pinning
 
 - Mapped-state assignments and posteriors come from the benchmark winner's output (issue #3), applied to all MERFISH cells of evaluable donors.
-- Paper 1 niche assignments (8 niches per section) are a **read-only, cross-repo input pinned to the Paper 1 frozen manifest hash**. The hash is recorded in the run metadata of every validation output; if the upstream manifest changes, validation is re-run in full under a new version tag, never patched silently.
+- Companion niche assignments (8 niches per section) from `sea-ad-spatial-progression-niches` are a **read-only, cross-repo input pinned to that repository's frozen manifest hash**. The hash is recorded in the run metadata of every validation output; if the upstream manifest changes, validation is re-run in full under a new version tag, never patched silently.
 - This section defines metrics only; running the comparison is a separate sub-task (issues #10 and #11).
 
 ### 2.2 Spatial coherence metric

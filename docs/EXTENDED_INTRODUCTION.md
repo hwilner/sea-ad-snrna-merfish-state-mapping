@@ -1,10 +1,8 @@
-# Extended Introduction — Paper 2: Putting Disease Cell States on the Map
+# Extended Introduction — Putting Disease Cell States on the Map
 
 ![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/01-concept-schematic.png)
 
 *Figure: the pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, keeping an uncertainty estimate for every cell.*
-
-> **Series note.** This is **Paper 2 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds directly on Paper 1** (`sea-ad-spatial-progression-niches`), which produced real results from the SEA-AD atlas: about 1.89 million MERFISH cells from 27 donors across 69 brain sections, about 8 spatial niches per section, and a top enriched neighborhood pair (L4 IT – L5 IT excitatory neurons, z = 31.2). Paper 1 told us *where* tissue organization breaks down as Alzheimer's progresses. This paper asks *which molecular disease states* live in those places. Papers 3 (`sea-ad-glial-neuronal-rewiring`) and 4 (`sea-ad-cross-region-extension`) build on our outputs.
 
 **Who this is for:** readers with zero biology or academic background. We explain everything from scratch.
 
@@ -56,15 +54,15 @@ flowchart LR
 
 ## 4. Why location is the whole point
 
-Paper 1 (`sea-ad-spatial-progression-niches`) already proved that geography matters: with 1.89M mapped cells, it found that tissue is organized into repeating **niches** (about 8 per section) — recurring cellular neighborhoods, like room arrangements in an apartment building — and that these niches remodel as disease progresses, with certain neuron pairs (L4 IT and L5 IT) sitting together far more often than chance (z = 31.2).
+The companion repository `sea-ad-spatial-progression-niches` already proved that geography matters: with 1.89M mapped cells, it found that tissue is organized into repeating **niches** (about 8 per section) — recurring cellular neighborhoods, like room arrangements in an apartment building — and that these niches remodel as disease progresses, with certain neuron pairs (L4 IT and L5 IT) sitting together far more often than chance (z = 31.2).
 
-But Paper 1 worked with cell *types*, not disease *states*. It could say "microglia live in niche 3" but not "the microglia in niche 3 are the ones wearing firefighter suits." If DAM microglia cluster exactly in the early-remodeling niches, that is a clue that state changes drive the remodeling; if they are scattered randomly, a different story. You cannot answer that without putting states on the map. That is the gap this paper fills.
+But that companion work used cell *types*, not disease *states*. It could say "microglia live in niche 3" but not "the microglia in niche 3 are the ones wearing firefighter suits." If DAM microglia cluster exactly in the early-remodeling niches, that is a clue that state changes drive the remodeling; if they are scattered randomly, a different story. You cannot answer that without putting states on the map. That is the gap this repository fills.
 
 ```mermaid
 flowchart TB
-    P1[Paper 1<br/>sea-ad-spatial-progression-niches<br/>WHERE do niches remodel?] --> P2
-    P2[Paper 2: THIS REPO<br/>sea-ad-snrna-merfish-state-mapping<br/>WHICH disease states live where?] --> P3[Paper 3<br/>sea-ad-glial-neuronal-rewiring<br/>WHO talks to whom, and how does it change?]
-    P2 --> P4[Paper 4<br/>sea-ad-cross-region-extension<br/>Does it all hold in other brain regions?]
+    P1[Companion repository<br/>sea-ad-spatial-progression-niches<br/>WHERE do niches remodel?] --> P2
+    P2[THIS REPOSITORY<br/>sea-ad-snrna-merfish-state-mapping<br/>WHICH disease states live where?] --> P3[Later work<br/>WHO talks to whom, and how does it change?]
+    P2 --> P4[Later work<br/>Does it all hold in other brain regions?]
 ```
 
 ## 5. How mapping actually works (the gentle version)
@@ -110,13 +108,13 @@ Free resources to build the underlying intuition:
 
 Because SEA-AD donors have both assays, we can run a fair exam: hide the true deep recipes of some cells, map them using only the 1,100-gene view, and grade the predictions. Accuracy is scored at increasing difficulty — broad family ("microglia") is easy, fine state ("DAM stage 2") is hard. Whichever method wins is then used for the real analysis, and — critically — we keep each method's **uncertainty** (how sure it is about each cell, like the "not close / very close" judgment in the toy table) and carry it into every downstream claim. A mapped state is a well-quantified prediction, not a direct measurement, and this repo treats it that way [7, 8, 9].
 
-Finally, mapped states are compared with Paper 1's niche maps using spatial statistics from Squidpy [10]: do inflammatory glial states concentrate in the niches that remodel early? That comparison is the scientific payoff — it connects the *what* (molecular states) to the *where* (tissue organization) along the whole progression of the disease.
+Finally, mapped states are compared with the niche maps of `sea-ad-spatial-progression-niches` using spatial statistics from Squidpy [10]: do inflammatory glial states concentrate in the niches that remodel early? That comparison is the scientific payoff — it connects the *what* (molecular states) to the *where* (tissue organization) along the whole progression of the disease.
 
 ## 7. What this paper will contribute
 
 1. The first systematic benchmark of snRNA-seq → MERFISH state mapping in aged human AD cortex, with practical guidance on which method to trust when.
 2. Uncertainty-quantified spatial maps of DAM-like, DAA-like, and vulnerable neuronal states in middle temporal gyrus.
-3. A validated "state layer" that Paper 3 uses to ask who-is-talking-to-whom, and Paper 4 uses to ask whether it all generalizes across brain regions.
+3. A validated "state layer" that later work can use to ask who-is-talking-to-whom, and whether the findings generalize across brain regions.
 
 ## References
 
