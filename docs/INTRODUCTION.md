@@ -24,6 +24,10 @@ Mapping methods are routinely benchmarked on healthy tissue atlases and on simul
 
 ## Data
 
+![Data collection and measurement workflow: adjacent sections from the same donor tissue are measured by single-nucleus RNA sequencing and by MERFISH spatial imaging.](figures/02-data-collection.png)
+
+*Figure 2: Matched-modality design — snRNA-seq and MERFISH are measured from adjacent sections of the same SEA-AD donor tissue.*
+
 | Resource | Scale | Access |
 |---|---|---|
 | SEA-AD snRNA-seq (MTG) | ~1.2M nuclei, ~84 donors | Open (CELLxGENE / AWS) [5] |
