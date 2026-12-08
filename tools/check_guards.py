@@ -28,9 +28,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 #: None deletes the file.
 Edit = Tuple[str, str, Optional[str]]
 
-#: A change, the check that has to notice it, the arguments of that
-#: check, and the edits that make the change.
-Mutation = Tuple[str, str, Tuple[str, ...], Callable[[str], List[Edit]]]
+#: A change, the command that has to notice it, and the edits that make
+#: the change.
+Mutation = Tuple[str, Tuple[str, ...], Callable[[str], List[Edit]]]
 
 
 def _read(path: str) -> str:
@@ -180,8 +180,8 @@ def _edit_alt_text(root: str) -> List[Edit]:
              "![Concept figure: a generic illustration of the data")]
 
 
-def _edit_import_contract(root: str) -> List[Edit]:
-    """Return the edits that remove the import contract of the suite.
+def _edit_uncollectable_suite(root: str) -> List[Edit]:
+    """Return the edit that leaves the suite impossible to collect.
 
     Args:
         root: The copy of the repository.
@@ -189,42 +189,61 @@ def _edit_import_contract(root: str) -> List[Edit]:
     Returns:
         The edits that make the change.
     """
-    return [("conftest.py", "import os", None),
-            ("pyproject.toml", "pythonpath = [\".\"]" + chr(10), "")]
+    return [("tests/test_state_mapping.py",
+             "    BaseMapper,\n",
+             "    BaseMapper,\n    NoSuchName,\n")]
+
+
+def _edit_dependency_declaration(root: str) -> List[Edit]:
+    """Return the edit that drops the NumPy dependency from the metadata.
+
+    Args:
+        root: The copy of the repository.
+
+    Returns:
+        The edits that make the change.
+    """
+    return [("pyproject.toml", "dependencies = [\"numpy>=1.23\"]", "dependencies = []")]
 
 
 #: Every mutation the harness applies, with the check that has to catch it.
 MUTATIONS: Tuple[Mutation, ...] = (
-    ("the README quotes one test too many", "check_test_count.py", (),
+    ("the README quotes one test too many", ("tools/check_test_count.py",),
      _edit_readme_count),
-    ("the validation table quotes one test too many", "check_test_count.py", (),
+    ("the validation table quotes one test too many", ("tools/check_test_count.py",),
      _edit_results_table_count),
-    ("the verification record quotes one test too many", "check_test_count.py", (),
+    ("the verification record quotes one test too many", ("tools/check_test_count.py",),
      _edit_results_record_count),
-    ("the committed figure drifts from its rendering", "render_concept_figure.py",
-     ("--check",), _edit_figure),
-    ("the caption stops naming a stage", "render_concept_figure.py", ("--check",),
-     _edit_caption),
-    ("the alternative text stops naming a stage", "render_concept_figure.py",
-     ("--check",), _edit_alt_text),
-    ("the suite loses its import contract", "check_test_count.py", (),
-     _edit_import_contract),
+    ("the committed figure drifts from its rendering",
+     ("tools/render_concept_figure.py", "--check"), _edit_figure),
+    ("the caption stops naming a stage",
+     ("tools/render_concept_figure.py", "--check"), _edit_caption),
+    ("the alternative text stops naming a stage",
+     ("tools/render_concept_figure.py", "--check"), _edit_alt_text),
+    ("the suite cannot be collected", ("tools/check_test_count.py",),
+     _edit_uncollectable_suite),
+    ("the packaging metadata drops the NumPy dependency",
+     ("-m", "pytest", "-q", "tests/test_suite_integrity.py"),
+     _edit_dependency_declaration),
 )
 
 
-def _run_check(check: str, arguments: Tuple[str, ...], root: str) -> subprocess.CompletedProcess:
+def _run_command(command: Tuple[str, ...], root: str) -> subprocess.CompletedProcess:
     """Run one of the repository checks inside the copy.
 
     Args:
-        check: Name of the check script, without its directory.
-        arguments: Arguments of the check script.
+        command: The check, as a path relative to the repository root, or as
+            arguments for the interpreter.
         root: The copy of the repository.
 
     Returns:
         The completed process, with its output captured.
     """
-    return subprocess.run([sys.executable, os.path.join(root, "tools", check)] + list(arguments),
-                          cwd=root, capture_output=True, text=True)
+    if command[0] == "-m":
+        argv = [sys.executable] + list(command)
+    else:
+        argv = [sys.executable] + [os.path.join(root, part) for part in command]
+    return subprocess.run(argv, cwd=root, capture_output=True, text=True)
 
 
 def main() -> int:
@@ -234,7 +253,7 @@ def main() -> int:
         The process exit code, zero when every mutation was caught.
     """
     failures: List[str] = []
-    for name, check, arguments, edit in MUTATIONS:
+    for name, command, edit in MUTATIONS:
         with tempfile.TemporaryDirectory() as directory:
             root = os.path.join(directory, "repo")
             _copy_tree(REPO_ROOT, root)
@@ -262,11 +281,11 @@ def main() -> int:
             except (OSError, ValueError) as exc:
                 failures.append("{}: the mutation applied nothing: {}".format(name, exc))
                 continue
-            result = _run_check(check, arguments, root)
+            result = _run_command(command, root)
             if result.returncode == 0:
-                failures.append("{}: {} still passed".format(name, check))
+                failures.append("{}: {} still passed".format(name, " ".join(command)))
             else:
-                print("PASS: {} is caught by {}".format(name, check))
+                print("PASS: {} is caught by {}".format(name, " ".join(command)))
     for failure in failures:
         print("FAIL: {}".format(failure))
     if failures:
