@@ -23,11 +23,11 @@ Methods, design decisions, and statistical hygiene rules (donor-level inference 
 - Tables 1–4: held-out benchmark accuracy by granularity tier, calibration (ECE/NLL), selection-rule verdicts, runtime/memory (issues #3, #12, #14, #15, #16; metrics pre-registered per #13).
 - Tables 5–7: spatial coherence (Moran's *I*), state–niche enrichment and boundary agreement (ARI), per-donor consistency with low-power donors reported separately (issues #4, #10, #11; metrics pre-registered per #9).
 - Figures 1–3: benchmark accuracy, example mapped-state maps with uncertainty, state–niche agreement heatmap (issues #16, #18, #10/#11).
-- Table 8 (completed): synthetic validation record — **main branch: 20/20 tests passed** (0.15 s, Python 3.12, numpy; blob-verified clean-room run, 2026-10-19); all three backends recovered 100% of planted state labels on simulated spatial data. The `mavis/verify-and-reproduce` branch predates the code (docs-only) and is not runnable.
+- Table 8 (completed): synthetic validation record — **main branch: 24/24 tests passed** (2.41 s, Python 3.11.2, numpy 2.4.6; run of the committed tree, 2026-12-08); the 2026-10-19 run of the same estimator code collected 20 tests and passed 20 of 20, and it is kept as a row of Table 8. All three backends recover 100% of the planted state labels on simulated spatial data. The `mavis/verify-and-reproduce` branch was deleted after that run, so it can no longer be checked.
 
 | Validation | Branch | Result |
 |---|---|---|
-| Synthetic test suite (issue #1 contract) | main | 20 passed / 0 failed (2026-10-19) |
+| Synthetic test suite (issue #1 contract) | main | 24 passed / 0 failed (2026-12-08) |
 | Real-data benchmark & validation (issues #3, #4, #12, #14, #10, #11) | — | deferred (needs environment/data: frozen companion dataset, issue #5) |
 | Full reproducibility re-run (issue #17) | — | deferred (no results package yet) |
 
@@ -45,11 +45,14 @@ Work is planned as atomic, dependency-noted GitHub issues; the umbrella structur
 
 ## Use and validation
 
-Install the Python requirements in an isolated environment, then run:
+Install the package and its test dependencies in an isolated environment, then run:
 
 ```bash
+python -m pip install -e ".[test]"
 python -m pytest -q
 ```
+
+The suite is CPU-cheap and touches no real data. It runs from any working directory: the tests import the package by its repository path, and the repository root is put on the import path by the pytest configuration in `pyproject.toml` and by `conftest.py`.
 
 (The suite is CPU-cheap — ~0.2 s — and touches no real data; see Table 8 of `docs/RESULTS.md` for the latest validation record.)
 
