@@ -102,7 +102,7 @@ The **2026-12-08** run was executed with pytest itself, on Python 3.11.2, CPU, n
 |---|---|---|---|---|
 | main | 20 collected (16 functions + 2 parametrized expansions) | **20 passed / 0 failed** | 0.15 s | Clean-room run on blob-verified copies |
 | mavis/verify-and-reproduce | — | **not runnable** | — | Branch predates the code: it is docs-only (parent 4e37944 + a results.md note) and contains no `src/` or `tests/`; its existing results.md honestly records that the suite could not be run in that environment. The branch was deleted after that run, so it can no longer be checked. |
-| main | 24 collected (20 contract tests + 4 suite-integrity checks) | **24 passed / 0 failed** | 2.41 s | pytest run of the committed tree, 2026-12-08; the estimator code is byte-identical to the 2026-10-19 run |
+| main | 24 collected (20 contract tests + 4 suite-integrity checks) | **24 passed / 0 failed** | 2.41 s | pytest run of the committed tree, 2026-12-08; the estimator code is byte-identical to the 2026-10-19 run; continuous-integration run 48010372779 on `main` at `9e4782f` (six jobs, green) and a fresh clone of the same commit, where the documented command passes from the clone root and from a directory outside the clone |
 
 Synthetic-run summary (seeded, deterministic; acceptance thresholds per test parametrization):
 

@@ -89,6 +89,12 @@ python -m pytest -q
 - The three backends still recover 100% of the planted state labels on the
   simulated spatial data (accuracy 1.000 for each), and the tangram median
   uncertainty is still 0.242.
+- The continuous-integration run of the corrected code is **run 48010372779**, on
+  `main` at `9e4782f`: six jobs, all of them green, and the three repository
+  checks ran there as named steps rather than as one aggregate job.
+- A fresh clone of `main` at `9e4782f` passes the documented command from the
+  clone root and from a directory outside the clone, and the three repository
+  checks pass there as well.
 
 ### What this does NOT establish
 
@@ -112,8 +118,12 @@ Recorded explicitly, so they are not mistaken for successes:
   described in the README or `docs/` was not re-derived here.
 - **The test suite passing is not evidence the research is correct.** It is
   evidence the code is internally consistent.
-- **The continuous-integration run of this sweep is not cited yet.** It is added
-  to this record once the branch has been merged and the run has finished.
+- **The first continuous-integration run of this sweep failed.** The mutation
+  harness proved that the checks can fail, but one of its mutations was only a
+  defect in a checkout where the package is not installed; the workflow installs
+  the package, so that mutation went uncaught and the check job of run
+  48009559654 failed. The harness was corrected, and the run of the corrected
+  code is the green run 48010372779.
 
 ### Reproducing
 
