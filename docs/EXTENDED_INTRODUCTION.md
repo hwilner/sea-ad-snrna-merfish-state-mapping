@@ -1,8 +1,8 @@
 # Extended Introduction — Putting Disease Cell States on the Map
 
-![Concept figure: deep snRNA-seq defines disease states, three mapping methods are benchmarked, and the winner places states at MERFISH coordinates with uncertainty.](figures/01-concept-schematic.png)
+![Concept figure: deep but location-blind snRNA-seq defines disease cell states (DAM microglia, DAA astrocytes, vulnerable neurons); cell2location, Tangram and scVI/scANVI are benchmarked on held-out matched cells; the winner places states at MERFISH coordinates with per-cell uncertainty, and the mapped states are compared against the companion niche maps.](figures/01-concept-schematic.svg)
 
-*Figure: the pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, keeping an uncertainty estimate for every cell.*
+*Figure: the pipeline in one view — disease states defined in the deep snRNA-seq atlas are transferred onto the spatial MERFISH map by the best of three benchmarked methods, keeping an uncertainty estimate for every cell, and the mapped states are compared against the companion niche maps.*
 
 **Who this is for:** readers with zero biology or academic background. We explain everything from scratch.
 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="560" viewBox="0 0 1660 560" role="img" aria-label="Deep but location-blind snRNA-seq defines disease cell states (DAM microglia, DAA astrocytes, vulnerable neurons); three mapping methods (cell2location, Tangram, scVI/scANVI) are benchmarked on held-out matched cells; the winner places states at MERFISH coordinates with per-cell uncertainty, and mapped states are compared against the companion niche maps of `sea-ad-spatial-progression-niches`.">
+  <title>Concept figure: mapping snRNA-seq disease states onto MERFISH space</title>
+  <desc>Deep but location-blind snRNA-seq defines disease cell states (DAM microglia, DAA astrocytes, vulnerable neurons); three mapping methods (cell2location, Tangram, scVI/scANVI) are benchmarked on held-out matched cells; the winner places states at MERFISH coordinates with per-cell uncertainty, and mapped states are compared against the companion niche maps of `sea-ad-spatial-progression-niches`.</desc>
+  <rect x="0" y="0" width="1660" height="560" fill="#ffffff"/>
+  <g fill="none" stroke="#4a5568" stroke-width="1.6">
+    <line x1="300" y1="280" x2="331" y2="208"/>
+    <polygon points="340,208 329,202 329,214" fill="#4a5568" stroke="none"/>
+    <line x1="300" y1="280" x2="331" y2="280"/>
+    <polygon points="340,280 329,274 329,286" fill="#4a5568" stroke="none"/>
+    <line x1="300" y1="280" x2="331" y2="352"/>
+    <polygon points="340,352 329,346 329,358" fill="#4a5568" stroke="none"/>
+    <line x1="530" y1="208" x2="561" y2="280"/>
+    <polygon points="570,280 559,274 559,286" fill="#4a5568" stroke="none"/>
+    <line x1="530" y1="280" x2="561" y2="280"/>
+    <polygon points="570,280 559,274 559,286" fill="#4a5568" stroke="none"/>
+    <line x1="530" y1="352" x2="561" y2="280"/>
+    <polygon points="570,280 559,274 559,286" fill="#4a5568" stroke="none"/>
+    <line x1="820" y1="280" x2="851" y2="280"/>
+    <polygon points="860,280 849,274 849,286" fill="#4a5568" stroke="none"/>
+    <line x1="1070" y1="280" x2="1101" y2="280"/>
+    <polygon points="1110,280 1099,274 1099,286" fill="#4a5568" stroke="none"/>
+    <line x1="1380" y1="280" x2="1411" y2="280" stroke-dasharray="7 5"/>
+    <polygon points="1420,280 1409,274 1409,286" fill="#4a5568" stroke="none"/>
+  </g>
+  <g stroke="#2d3748" stroke-width="1.6" fill="#f7fafc">
+    <rect x="40" y="216" width="260" height="128" rx="8" ry="8"/>
+    <rect x="340" y="184" width="190" height="48" rx="8" ry="8"/>
+    <rect x="340" y="256" width="190" height="48" rx="8" ry="8"/>
+    <rect x="340" y="328" width="190" height="48" rx="8" ry="8"/>
+    <rect x="570" y="236" width="250" height="88" rx="8" ry="8"/>
+    <rect x="860" y="236" width="210" height="88" rx="8" ry="8"/>
+    <rect x="1110" y="236" width="270" height="88" rx="8" ry="8"/>
+    <rect x="1420" y="246" width="200" height="68" rx="8" ry="8"/>
+  </g>
+  <g fill="#1a202c" font-family="Helvetica, Arial, sans-serif">
+    <text x="170" y="250" font-size="15" font-weight="bold" text-anchor="middle">snRNA-seq atlas</text>
+    <text x="170" y="270" font-size="13" text-anchor="middle">~1.2M nuclei, genome-wide</text>
+    <text x="170" y="290" font-size="13" text-anchor="middle">defines disease cell states</text>
+    <text x="170" y="310" font-size="13" text-anchor="middle">DAM microglia, DAA astrocytes,</text>
+    <text x="170" y="330" font-size="13" text-anchor="middle">vulnerable neurons</text>
+    <text x="435" y="218" font-size="15" font-weight="bold" text-anchor="middle">cell2location</text>
+    <text x="435" y="290" font-size="15" font-weight="bold" text-anchor="middle">Tangram</text>
+    <text x="435" y="362" font-size="15" font-weight="bold" text-anchor="middle">scVI/scANVI</text>
+    <text x="695" y="270" font-size="15" font-weight="bold" text-anchor="middle">Benchmark</text>
+    <text x="695" y="290" font-size="13" text-anchor="middle">on held-out matched cells:</text>
+    <text x="695" y="310" font-size="13" text-anchor="middle">mask, re-map, score accuracy</text>
+    <text x="965" y="270" font-size="15" font-weight="bold" text-anchor="middle">Winner</text>
+    <text x="965" y="290" font-size="13" text-anchor="middle">per-cell state labels</text>
+    <text x="965" y="310" font-size="13" text-anchor="middle">+ uncertainty</text>
+    <text x="1245" y="270" font-size="15" font-weight="bold" text-anchor="middle">MERFISH coordinates</text>
+    <text x="1245" y="290" font-size="13" text-anchor="middle">states at (x, y)</text>
+    <text x="1245" y="310" font-size="13" text-anchor="middle">compared to companion niche maps</text>
+    <text x="1520" y="280" font-size="15" font-weight="bold" text-anchor="middle">State layer</text>
+    <text x="1520" y="300" font-size="13" text-anchor="middle">consumed by later work</text>
+  </g>
+</svg>
