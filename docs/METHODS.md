@@ -6,10 +6,10 @@
 
 This repository is at the **planning stage**. Concretely, what exists today:
 
-- Repository scaffolding: `src/` (mapping, benchmarking, and evaluation utilities will live here), `tests/` (synthetic tests), `docs/` (this documentation), Python packaging and a `pytest` entry point.
+- Repository scaffolding: `src/` (the unified mapping interface, with the benchmarking and evaluation utilities to come), `tests/` (synthetic tests), `docs/` (this documentation), `tools/` (dependency-free repository checks), Python packaging (`pyproject.toml`, with NumPy as the only runtime dependency) and a `pytest` entry point (`python -m pytest -q`, which runs from any working directory).
+- The unified mapping interface behind one API — `fit(reference)` then `map(query)` returning a per-cell posterior and a per-cell uncertainty — with synthetic contract tests ([#1](https://github.com/hwilner/sea-ad-snrna-merfish-state-mapping/issues/1), closed).
 - An introduction for general readers (`docs/INTRODUCTION.md`) and an extended plain-language introduction (`docs/EXTENDED_INTRODUCTION.md`).
-- A backlog of five open issues that define the work plan:
-  - [#1 Implement unified mapping interface with synthetic tests](https://github.com/hwilner/sea-ad-snrna-merfish-state-mapping/issues/1)
+- A backlog of open issues that define the work plan:
   - [#3 Benchmark mapping methods on held-out matched cells](https://github.com/hwilner/sea-ad-snrna-merfish-state-mapping/issues/3)
   - [#5 Build versioned snRNA-seq state reference from the companion frozen dataset](https://github.com/hwilner/sea-ad-snrna-merfish-state-mapping/issues/5)
   - [#4 Validate mapped states against companion niche maps](https://github.com/hwilner/sea-ad-snrna-merfish-state-mapping/issues/4)

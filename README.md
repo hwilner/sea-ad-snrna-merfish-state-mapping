@@ -45,11 +45,14 @@ Work is planned as atomic, dependency-noted GitHub issues; the umbrella structur
 
 ## Use and validation
 
-Install the Python requirements in an isolated environment, then run:
+Install the package and its test dependencies in an isolated environment, then run:
 
 ```bash
+python -m pip install -e ".[test]"
 python -m pytest -q
 ```
+
+The suite is CPU-cheap and touches no real data. It runs from any working directory: the tests import the package by its repository path, and the repository root is put on the import path by the pytest configuration in `pyproject.toml` and by `conftest.py`.
 
 (The suite is CPU-cheap — ~0.2 s — and touches no real data; see Table 8 of `docs/RESULTS.md` for the latest validation record.)
 

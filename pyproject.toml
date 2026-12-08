@@ -1,0 +1,34 @@
+# Project metadata and the tools the repository's own checks rely on.
+#
+# Before this file existed the repository declared no dependency at all, so
+# the documented validation command could not run in a clean checkout: numpy
+# and pytest were imported but never named, and the README told the reader to
+# install requirements that the repository did not contain.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sea-ad-snrna-merfish-state-mapping"
+# First published version of the planning-stage package.
+version = "0.1.0"
+description = "Unified mapping interface for projecting snRNA-seq disease states onto MERFISH space in the SEA-AD atlas."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+# The importable package is the src directory itself: the interface has been
+# imported as src.state_mapping since issue #1, and that path is part of the
+# accepted contract, so it is kept.
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The tests import the package by its repository path, so the repository root
+# has to be importable wherever pytest is started from.
+pythonpath = ["."]
+
