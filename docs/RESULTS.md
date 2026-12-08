@@ -91,13 +91,18 @@ Each finding (coherent state, enriched pair, boundary agreement) with the fracti
 
 ## 4. Validation record
 
-**Table 8. Synthetic test-suite validation record (completed — this run, 2026-10-19).**
-The suite in `tests/test_state_mapping.py` verifies the software contract of the unified mapping interface (issue #1, closed) on simulated data with planted states (3 states, 60 genes, 12 markers/state, 300 reference / 120 query cells, Poisson counts, jittered grid coordinates; simulation seed 20240901). It tests software invariants — one API across backends, planted-label recovery, determinism, posterior/uncertainty semantics, input validation — not any property of real biology. Run on Python 3.12, CPU, numpy only, via a minimal offline fixture/raises/parametrize shim (pytest not installable in the offline sandbox); all executed files verified bit-identical to the committed blobs by git blob-SHA parity (`src/__init__.py` f57cbfc…, `src/state_mapping.py` da768d9…, `tests/test_state_mapping.py` 56a6438…, branch `main` @ 13e4365).
+**Table 8. Synthetic test-suite validation record (completed — latest run 2026-12-08; the 2026-10-19 run is kept as history).**
+The suite in `tests/test_state_mapping.py` verifies the software contract of the unified mapping interface (issue #1, closed) on simulated data with planted states (3 states, 60 genes, 12 markers/state, 300 reference / 120 query cells, Poisson counts, jittered grid coordinates; simulation seed 20240901). It tests software invariants — one API across backends, planted-label recovery, determinism, posterior/uncertainty semantics, input validation — not any property of real biology.
+
+The **2026-10-19** run was executed on Python 3.12, CPU, numpy only, via a minimal offline fixture/raises/parametrize shim (pytest not installable in the offline sandbox); all executed files verified bit-identical to the committed blobs by git blob-SHA parity (`src/__init__.py` f57cbfc…, `src/state_mapping.py` da768d9…, `tests/test_state_mapping.py` 56a6438…, branch `main` @ 13e4365).
+
+The **2026-12-08** run was executed with pytest itself, on Python 3.11.2, CPU, numpy 2.4.6, in an isolated environment built from the packaging metadata (`pip install -e ".[test]"`). The estimator code is unchanged, so the run collected the 20 tests of the 2026-10-19 run plus four suite-integrity checks; it also passed from a working directory outside the repository, which the 2026-10-19 run could not do, because the import path then depended on the working directory and on an empty `conftest.py` whose purpose was undocumented.
 
 | Branch | Tests | Result | Runtime | Notes |
 |---|---|---|---|---|
 | main | 20 collected (16 functions + 2 parametrized expansions) | **20 passed / 0 failed** | 0.15 s | Clean-room run on blob-verified copies |
-| mavis/verify-and-reproduce | — | **not runnable** | — | Branch predates the code: it is docs-only (parent 4e37944 + a results.md note) and contains no `src/` or `tests/`; its existing results.md honestly records that the suite could not be run in that environment |
+| mavis/verify-and-reproduce | — | **not runnable** | — | Branch predates the code: it is docs-only (parent 4e37944 + a results.md note) and contains no `src/` or `tests/`; its existing results.md honestly records that the suite could not be run in that environment. The branch was deleted after that run, so it can no longer be checked. |
+| main | 24 collected (20 contract tests + 4 suite-integrity checks) | **24 passed / 0 failed** | 2.41 s | pytest run of the committed tree, 2026-12-08; the estimator code is byte-identical to the 2026-10-19 run |
 
 Synthetic-run summary (seeded, deterministic; acceptance thresholds per test parametrization):
 
