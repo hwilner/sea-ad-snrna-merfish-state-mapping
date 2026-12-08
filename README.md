@@ -23,7 +23,7 @@ Methods, design decisions, and statistical hygiene rules (donor-level inference 
 - Tables 1–4: held-out benchmark accuracy by granularity tier, calibration (ECE/NLL), selection-rule verdicts, runtime/memory (issues #3, #12, #14, #15, #16; metrics pre-registered per #13).
 - Tables 5–7: spatial coherence (Moran's *I*), state–niche enrichment and boundary agreement (ARI), per-donor consistency with low-power donors reported separately (issues #4, #10, #11; metrics pre-registered per #9).
 - Figures 1–3: benchmark accuracy, example mapped-state maps with uncertainty, state–niche agreement heatmap (issues #16, #18, #10/#11).
-- Table 8 (completed): synthetic validation record — **main branch: 24/24 tests passed** (2.41 s, Python 3.11.2, numpy 2.4.6; run of the committed tree, 2026-12-08); the 2026-10-19 run of the same estimator code collected 20 tests and passed 20 of 20, and it is kept as a row of Table 8. All three backends recover 100% of the planted state labels on simulated spatial data. The `mavis/verify-and-reproduce` branch was deleted after that run, so it can no longer be checked.
+- Table 8 (completed): synthetic validation record — **main branch: 24/24 tests passed** (2.41 s, Python 3.11.2, numpy 2.4.6; run of the committed tree, 2026-12-08, and continuous-integration run 48010372779 on `main` at `9e4782f`); the 2026-10-19 run of the same estimator code collected 20 tests and passed 20 of 20, and it is kept as a row of Table 8. All three backends recover 100% of the planted state labels on simulated spatial data. The `mavis/verify-and-reproduce` branch was deleted after that run, so it can no longer be checked.
 
 | Validation | Branch | Result |
 |---|---|---|
